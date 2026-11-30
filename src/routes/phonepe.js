@@ -5,10 +5,10 @@ const crypto = require("crypto");
 const Order = require('../models/Order');
 const protect = require('../middleware/authMiddleware');
 
-const SALT = process.env.PHONEPE_SALT;
-const MERCHANT_ID = process.env.PHONEPE_MERCHANT_ID;
+const SALT = process.env.PHONEPE_SALT || "96434309-7796-489d-8924-ab56988a6076";
+const MERCHANT_ID = process.env.PHONEPE_MERCHANT_ID || "PGTESTPAYUAT86";
 const KEY_INDEX = process.env.PHONEPE_KEY_INDEX || 1;
-const PHONEPE_BASE = process.env.PHONEPE_BASE_URL;
+const PHONEPE_BASE = process.env.PHONEPE_BASE_URL || "https://api-preprod.phonepe.com/apis/pg-sandbox";
 const API_PATH = "/pg/v1/pay";
 
 // Generate checksum
