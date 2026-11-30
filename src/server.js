@@ -37,10 +37,14 @@ app.use(async (req, res, next) => {
   }
   try {
     await connectDB();
+    next();
   } catch (err) {
-    console.error('DB middleware error:', err);
+    console.error('DB connection error in middleware:', err.message);
+    res.status(500).json({ 
+      message: 'Database connection failed. Please ensure MONGO_URI is set in Vercel.',
+      error: err.message 
+    });
   }
-  next();
 });
 
 // Middleware
