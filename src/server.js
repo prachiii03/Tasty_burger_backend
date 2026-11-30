@@ -29,8 +29,12 @@ app.use((req, res, next) => {
   next();
 });
 
-// 2. Serverless DB connection middleware (only for actual requests, not OPTIONS)
+// 2. Serverless DB connection middleware (only for routes that actually need DB)
 app.use(async (req, res, next) => {
+  // Skip DB connection for root, health, and debug endpoints
+  if (req.path === '/' || req.path === '/health' || req.path.startsWith('/debug')) {
+    return next();
+  }
   try {
     await connectDB();
   } catch (err) {
