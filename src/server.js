@@ -77,7 +77,22 @@ app.use((req, res, next) => {
   next();
 });
 
-// Root route
+// Debug DB connection status endpoint
+app.get('/debug/db', async (req, res) => {
+  try {
+    const mongoUri = process.env.MONGO_URI || process.env.MONGODB_URI;
+    const sanitizedUri = mongoUri ? mongoUri.replace(/:([^@]+)@/, ':****@') : 'NOT_SET';
+    const state = require('mongoose').connection.readyState;
+    const states = ['disconnected', 'connected', 'connecting', 'disconnecting'];
+    res.json({
+      configuredUri: sanitizedUri,
+      connectionState: states[state] || state,
+      nodeEnv: process.env.NODE_ENV
+    });
+  } catch (err) {
+    res.status(500).json({ error: err.message, stack: err.stack });
+  }
+});
 app.get('/', (req, res) => {
   res.json({ 
     message: 'Burger Delivery API is running!',
