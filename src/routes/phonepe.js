@@ -39,14 +39,17 @@ router.post("/pay", protect, async (req, res) => {
       paymentStatus: 'pending' // ✅ Set initial payment status
     });
 
+    const frontendBase = process.env.FRONTEND_URL || 'https://tasty-burger-app-frontend.vercel.app';
+    const backendBase = process.env.BACKEND_URL || 'https://tasty-burger-backend.vercel.app';
+
     const payload = {
       merchantId: MERCHANT_ID,
       merchantTransactionId,
       name: name || "Food Order",
       amount: Math.round(amount * 100), // Convert to paise
-      redirectUrl: `${process.env.FRONTEND_URL}/payment-status?orderId=${orderId}`,
+      redirectUrl: `${frontendBase}/payment-status?orderId=${orderId}`,
       redirectMode: "REDIRECT",
-      callbackUrl: `${process.env.BACKEND_URL}/phonepe/callback`,
+      callbackUrl: `${backendBase}/phonepe/callback`,
       mobileNumber: mobile || "9999999999",
       paymentInstrument: {
         type: "PAY_PAGE",
